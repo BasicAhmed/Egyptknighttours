@@ -1,7 +1,7 @@
 // What Egypt Knight asks The Royal Nile Residence for, through the private link (see link.ts). Server-only.
 import { callLink, linkReady } from "./link";
 
-export const rnUrl = () => (process.env.ROYAL_NILE_URL ?? "").trim();
+export const rnUrl = () => ((process.env.ROYAL_NILE_URL ?? "").trim() || "https://theroyalnile.com").replace(/\/+$/, "");
 export const rnReady = () => linkReady(rnUrl());
 
 export type RnAvailability = { today: string; taken: string[]; nightlyUsd: number; cleaningUsd: number; maxGuests: number; checkInTime: string; checkOutTime: string; address: string; whatsapp: string };
