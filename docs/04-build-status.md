@@ -487,3 +487,9 @@ Customer AI trip planner and staff assistant that can act (with Confirm). Off by
   "Trip: 2 children × €550". If the order is later repriced or travelers change another way, the invoice falls back
   to one line, so it is never wrong (tripLines).
 - The itinerary PDF price line says the same ("2 adults × €600 + 2 children × €550 = €2,300 total").
+
+## WeTravel reviews badge (Dec 2026)
+- Home page, Reviews box: WeTravel stars + review count under the Trustpilot box (components/WeTravelReviews.tsx).
+- Settings → site: "WeTravel name in the link" (egypt-knight-tours) and "WeTravel user number" (400027). Empty name hides it.
+- Security rules (next.config.mjs) allow cdn.wetravel.com (script), www.wetravel.com (the badge frame) and t.wetravel.com
+  (WeTravel's view counter).
