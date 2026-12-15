@@ -92,6 +92,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
           <F name="site.years" label="Years of experience (number)" v={g["site.years"]} /><F name="site.tours" label="Tours completed (e.g. 5,000)" v={g["site.tours"]} />
           <F name="site.reviews" label="Five-star reviews (e.g. 500)" v={g["site.reviews"]} /><F name="site.tripadvisorUrl" label="Tripadvisor page link (https://…)" v={g["site.tripadvisorUrl"]} />
           <F name="site.trustpilotUrl" label="Trustpilot page link (https://…)" v={g["site.trustpilotUrl"]} /><F name="site.trustpilotBusinessId" label="Trustpilot business ID (for the review box)" v={g["site.trustpilotBusinessId"]} />
+          <F name="site.wetravelSlug" label="WeTravel name in the link (e.g. egypt-knight-tours). Empty hides the WeTravel stars" v={g["site.wetravelSlug"]} /><F name="site.wetravelUid" label="WeTravel user number (uid, from their widget code)" v={g["site.wetravelUid"]} />
           <F name="site.instagram" label="Instagram link" v={g["site.instagram"]} /><F name="site.facebook" label="Facebook link" v={g["site.facebook"]} />
           <F name="site.tiktok" label="TikTok link" v={g["site.tiktok"]} /><F name="site.youtube" label="YouTube link" v={g["site.youtube"]} />
           <F name="site.videoUrl" label="Homepage video (YouTube link)" v={g["site.videoUrl"]} /><F name="site.videoStart" label="Video starts at (seconds)" type="number" v={g["site.videoStart"]} />
