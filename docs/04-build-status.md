@@ -502,3 +502,8 @@ What we ask for is now uploaded by the customer and lands in the right place onc
   is free), sharper titles for the 3- and 5-day itineraries (only if the title wasn't edited), related-reading links.
 - Technical checks already fine: canonical on every public page, www → egyptknight.com, sitemap, robots, JSON-LD.
   The main gap is authority (links from other sites, Google Business Profile, reviews), not pages.
+- Round 2: tours are Product + TouristTrip in structured data (image, brand, price; stars only from real reviews), so
+  Google can show the price in results. Guides' Article data has an image and date. Home TravelAgency has the address
+  (Settings address, else Aswan), opening hours (when the default 9am-9pm), Trustpilot and Google Maps in sameAs.
+  Tour pages and guides link up to their tour category pages (Aswan tours, Luxor tours, cruise...). New setting
+  "Google Maps link to our business"; the post-trip review page asks for a Google review first.

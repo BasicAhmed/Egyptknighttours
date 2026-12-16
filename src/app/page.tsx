@@ -39,9 +39,12 @@ export default async function Home() {
   const dests = ORDER.map((slug) => dRows.find((d) => d.slug === slug)).filter(Boolean) as typeof dRows;
   const hero = (g["site.heroImage"] || process.env.NEXT_PUBLIC_HERO_IMAGE || "").trim() || null;
   const ta = https(g["site.tripadvisorUrl"]);
-  const sameAs = [g["site.instagram"], g["site.facebook"], g["site.tiktok"], g["site.youtube"], g["site.tripadvisorUrl"]].map(https).filter(Boolean);
+  const sameAs = [g["site.instagram"], g["site.facebook"], g["site.tiktok"], g["site.youtube"], g["site.tripadvisorUrl"], g["site.trustpilotUrl"], g["company.googleBusinessUrl"]].map(https).filter(Boolean);
+  // Where the business is: the address from Settings when filled in, otherwise the city it is based in (Aswan).
+  const city = (g["site.mapQuery"] || "Aswan, Egypt").split(",")[0].trim() || "Aswan";
+  const address = { "@type": "PostalAddress", ...(g["company.address"] ? { streetAddress: g["company.address"] } : {}), addressLocality: city, addressCountry: "EG" };
   const ld = [
-    { "@context": "https://schema.org", "@type": "TravelAgency", name: g["company.name"], url: SITE, logo: `${SITE}/logo.webp`, image: `${SITE}/logo.webp`, description: "Egypt tours and travel packages by a local team: private pyramids tours, Nile cruises, Cairo, Luxor and Aswan.", areaServed: { "@type": "Country", name: "Egypt" }, email: g["company.email"], telephone: g["company.phone"] || g["company.whatsapp"], ...(sameAs.length ? { sameAs } : {}) },
+    { "@context": "https://schema.org", "@type": "TravelAgency", name: g["company.name"], url: SITE, logo: `${SITE}/logo.webp`, image: `${SITE}/logo.webp`, description: "Egypt tours and travel packages by a local team: private pyramids tours, Nile cruises, Cairo, Luxor and Aswan.", areaServed: { "@type": "Country", name: "Egypt" }, address, ...(g["company.googleBusinessUrl"] ? { hasMap: https(g["company.googleBusinessUrl"]) } : {}), ...(/9\s*am to 9\s*pm/i.test(g["site.hours"] ?? "") ? { openingHours: "Mo-Su 09:00-21:00" } : {}), email: g["company.email"], telephone: g["company.phone"] || g["company.whatsapp"], ...(sameAs.length ? { sameAs } : {}) },
     { "@context": "https://schema.org", "@type": "WebSite", name: g["company.name"], url: SITE, creator: { "@type": "Organization", name: BUILDER_NAME }, potentialAction: { "@type": "SearchAction", target: `${SITE}/tours?q={search_term_string}`, "query-input": "required name=search_term_string" } },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   ];

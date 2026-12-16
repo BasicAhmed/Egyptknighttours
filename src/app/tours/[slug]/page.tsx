@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { jsonLd } from "@/lib/jsonld";
 import Link from "next/link";
+import { LANDINGS } from "@/lib/landing";
 import { notFound } from "next/navigation";
 import { legacyOrNotFound } from "@/lib/legacy-server";
 import { getTourBySlug, listTours } from "@/lib/queries";
@@ -32,9 +33,12 @@ export default async function TourPage({ params }: P) {
   const same = (await listTours({ destination: dest.slug }, 6)).filter((x) => x.slug !== t.slug).slice(0, 2);
   const other = (await listTours({}, 8)).filter((x) => x.slug !== t.slug && !same.find((y) => y.slug === x.slug)).slice(0, 3 - same.length);
   const related = [...same, ...other];
+  const pic = t.imageUrl || dest.imageUrl || ""; const tourImg = /^https?:\/\//.test(pic) ? pic : pic.startsWith("/") ? SITE + pic : `${SITE}/opengraph-image.png`;
+  // Links up to the search-friendly pages for this place and kind of tour (e.g. an Aswan tour → "Aswan tours and day trips").
+  const upPages = LANDINGS.filter((l) => l.filter.destination === dest.slug || (l.filter.category && l.filter.category === t.category) || (l.filter.type === "private" && t.isPrivateAvailable)).slice(0, 4);
   const minDate = toDateInput(new Date(Date.now() + 86400000));
   const ld = [
-    { "@context": "https://schema.org", "@type": "TouristTrip", name: t.title, description: t.shortDescription, url: `${SITE}/tours/${t.slug}`, touristType: t.audience === "ALL" ? undefined : t.audience.toLowerCase(),
+    { "@context": "https://schema.org", "@type": ["Product", "TouristTrip"], name: t.title, description: t.shortDescription, url: `${SITE}/tours/${t.slug}`, image: [tourImg], brand: { "@type": "Brand", name: "Egypt Knight Tours" }, sku: t.slug, touristType: t.audience === "ALL" ? undefined : t.audience.toLowerCase(),
       offers: { "@type": "Offer", price, priceCurrency: "USD", availability: "https://schema.org/InStock", url: `${SITE}/tours/${t.slug}` },
       ...(rating ? { aggregateRating: { "@type": "AggregateRating", ratingValue: rating.avg.toFixed(1), reviewCount: rating.count } } : {}) },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Home", "/"], ["Tours", "/tours"], [t.title, `/tours/${t.slug}`]].map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + u })) },
@@ -73,6 +77,7 @@ export default async function TourPage({ params }: P) {
       </div>
       <section className="mt-12"><h2 className="h2">Complete your Egypt trip</h2>
         <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{related.map((r) => <TourCard key={r.id} t={r} />)}</div>
+        {upPages.length > 0 && <p className="mt-5 flex flex-wrap gap-2">{upPages.map((l) => <Link key={l.slug} href={`/egypt-tours/${l.slug}`} className="rounded-full border border-ink/15 bg-white px-4 py-2 text-sm font-bold hover:border-ink">{l.h1} →</Link>)}</p>}
         <p className="mt-4 text-sm text-ink/70">Read more: <Link className="underline" href={`/destinations/${dest.slug}`}>{dest.name} travel guide</Link> · <Link className="underline" href="/egypt-travel-guide">Egypt travel guide</Link></p></section>
       <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t border-ink/10 bg-white p-3 lg:hidden">
         <div className="flex-1 leading-tight"><p className="text-xs text-ink/65">From</p><p className="font-bold">{money(price)}</p></div>
