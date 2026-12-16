@@ -8,6 +8,7 @@ import { parseGuideBody, wordCount } from "@/lib/guide-body";
 import { parseJson, SITE, waLink } from "@/lib/format";
 import GuideBody from "@/components/GuideBody";
 import TourCard from "@/components/TourCard";
+import { LANDINGS } from "@/lib/landing";
 import WhatsAppButton from "@/components/WhatsAppButton";
 export const dynamic = "force-dynamic";
 type P = { params: Promise<{ slug: string }> };
@@ -29,8 +30,12 @@ export default async function Guide({ params }: P) {
   const blocks = parseGuideBody(g.body); const toc = blocks.filter((b) => b.t === "h2") as { text: string; id: string }[];
   const words = wordCount(g.body); const mins = Math.max(2, Math.round(words / 220));
   const updated = g.updatedAt.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+  // Google wants an image for article results: the place's photo, or the site's share image.
+  const pic = tours[0]?.destinationImage || ""; const img = /^https?:\/\//.test(pic) ? pic : pic.startsWith("/") ? SITE + pic : `${SITE}/opengraph-image.png`;
+  // The bookable pages for this guide's place (Aswan guide → Aswan tours, Aswan to Luxor cruise...): readers who are ready can book.
+  const bookPages = LANDINGS.filter((l) => g.destinationSlug && (l.filter.destination === g.destinationSlug || (g.destinationSlug === "aswan" && l.slug === "aswan-to-luxor-nile-cruise") || (g.destinationSlug === "luxor" && l.slug === "aswan-to-luxor-nile-cruise")));
   const ld = [
-    { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.seoDescription, dateModified: g.updatedAt.toISOString(), mainEntityOfPage: `${SITE}/egypt-travel-guide/${g.slug}`, wordCount: words, keywords: g.keywords || undefined, author: { "@type": "Organization", name: "Egypt Knight Tours", url: SITE }, publisher: { "@type": "Organization", name: "Egypt Knight Tours", logo: { "@type": "ImageObject", url: `${SITE}/logo.webp` } } },
+    { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.seoDescription, image: [img], datePublished: g.updatedAt.toISOString(), dateModified: g.updatedAt.toISOString(), mainEntityOfPage: `${SITE}/egypt-travel-guide/${g.slug}`, wordCount: words, keywords: g.keywords || undefined, author: { "@type": "Organization", name: "Egypt Knight Tours", url: SITE }, publisher: { "@type": "Organization", name: "Egypt Knight Tours", logo: { "@type": "ImageObject", url: `${SITE}/logo.webp` } } },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Home", "/"], ["Egypt travel guide", "/egypt-travel-guide"], [g.title, `/egypt-travel-guide/${g.slug}`]].map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + u })) },
     ...(faqs.length ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }] : []),
   ];
@@ -61,7 +66,8 @@ export default async function Guide({ params }: P) {
       </div>
 
       {more.length > 0 && <section className="mt-14"><h2 className="h2">Keep reading</h2><div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{more.map((m) => <Link key={m.id} href={`/egypt-travel-guide/${m.slug}`} className="group rounded-3xl border border-ink/10 bg-white p-5 shadow-[0_2px_12px_rgba(20,16,16,.05)] transition hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(20,16,16,.12)]"><p className="text-xs font-bold uppercase tracking-[.12em] text-gold-800">{m.cluster}</p><p className="mt-1 font-display text-lg font-extrabold leading-snug group-hover:underline">{m.title}</p><span className="mt-3 inline-block text-sm font-bold">Read →</span></Link>)}</div></section>}
-      {tours.length > 0 && <section className="mt-14"><h2 className="h2">Egypt tours to book</h2><div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{tours.map((t) => <TourCard key={t.id} t={t} />)}</div></section>}
+      {tours.length > 0 && <section className="mt-14"><h2 className="h2">Egypt tours to book</h2><div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{tours.map((t) => <TourCard key={t.id} t={t} />)}</div>
+        {bookPages.length > 0 && <p className="mt-5 flex flex-wrap gap-2">{bookPages.map((l) => <Link key={l.slug} href={`/egypt-tours/${l.slug}`} className="rounded-full border border-ink/15 bg-white px-4 py-2 text-sm font-bold hover:border-ink">{l.h1} →</Link>)}</p>}</section>}
     </div>
   );
 }

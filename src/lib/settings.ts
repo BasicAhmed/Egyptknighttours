@@ -7,7 +7,7 @@ import { cachedQuery, invalidate } from "./cache";
 
 export const DEFAULTS: Record<string, string> = {
   "company.name": "Egypt Knight Tours", "company.email": "info@egyptknight.com", "company.notifyEmails": "", "company.phone": "+2 01001339220", "company.whatsapp": "+20 112 834 8803",
-  "company.address": "", "company.website": "egyptknight.com", "company.licence": "", "company.signatureName": "", "company.signatureTitle": "", "company.googleReviewUrl": "",
+  "company.address": "", "company.website": "egyptknight.com", "company.licence": "", "company.signatureName": "", "company.signatureTitle": "", "company.googleReviewUrl": "", "company.googleBusinessUrl": "",
   // Post-trip review & referral program. Every percentage and amount here is what admins actually configure.
   "referral.enabled": "true", "referral.friendDiscountType": "PERCENT", "referral.friendDiscountValue": "10",
   "referral.rewardType": "PERCENT", "referral.rewardValue": "10",

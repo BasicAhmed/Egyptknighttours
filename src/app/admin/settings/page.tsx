@@ -65,7 +65,8 @@ export default async function Settings({ searchParams }: { searchParams: Promise
         {tab === "referral" && <>
           <p className="text-sm text-ink/65 sm:col-span-2">A completed trip invites the customer to review it, then unlocks a code they can share. Set the numbers below to match your business.</p>
           <label className="block"><span className="label">Program is</span><select name="referral.enabled" defaultValue={g["referral.enabled"]} className="input"><option value="true">On</option><option value="false">Off</option></select></label>
-          <F name="company.googleReviewUrl" label="Google review link" v={g["company.googleReviewUrl"]} ph="https://g.page/r/..." />
+          <F name="company.googleReviewUrl" label="Google review link (sent to customers after their trip)" v={g["company.googleReviewUrl"]} ph="https://g.page/r/..." />
+          <F name="company.googleBusinessUrl" label="Google Maps link to our business (helps Google connect the website and the map listing)" v={g["company.googleBusinessUrl"]} ph="https://maps.app.goo.gl/..." />
           <h2 className="mt-2 font-display text-xl font-bold sm:col-span-2">What the friend gets</h2>
           <label className="block"><span className="label">Discount type</span><select name="referral.friendDiscountType" defaultValue={g["referral.friendDiscountType"]} className="input"><option value="PERCENT">Percent off</option><option value="FIXED">Fixed amount off</option></select></label>
           <F name="referral.friendDiscountValue" label="Discount value" type="number" v={g["referral.friendDiscountValue"]} />
