@@ -493,3 +493,14 @@ Customer AI trip planner and staff assistant that can act (with Confirm). Off by
 - Settings → site: "WeTravel name in the link" (egypt-knight-tours) and "WeTravel user number" (400027). Empty name hides it.
 - Security rules (next.config.mjs) allow cdn.wetravel.com (script), www.wetravel.com (the badge frame) and t.wetravel.com
   (WeTravel's view counter).
+
+## SEO round from Search Console (Dec 2026)
+- Search Console (3 months): 244 clicks, 6.86K impressions; clicks almost all brand ("egypt knight tours"). Non-brand
+  queries with impressions but 0 clicks: Aswan tours / city tour, Aswan to Luxor cruise (incl. 2 nights), Luxor & Aswan,
+  5 / 3 days in Cairo, Cairo itinerary, Cairo and Luxor itinerary, private Valley of the Kings tour.
+- New landing pages: /egypt-tours/aswan-tours, /egypt-tours/luxor-tours, /egypt-tours/aswan-to-luxor-nile-cruise
+  (auto-listed in the footer, home and other landing pages; linked from the Aswan and Luxor destination pages).
+- Content v4 (src/db/content-v4.ts): new guides cairo-itinerary and luxor-and-aswan-itinerary (only added if the address
+  is free), sharper titles for the 3- and 5-day itineraries (only if the title wasn't edited), related-reading links.
+- Technical checks already fine: canonical on every public page, www → egyptknight.com, sitemap, robots, JSON-LD.
+  The main gap is authority (links from other sites, Google Business Profile, reviews), not pages.

@@ -5,7 +5,8 @@ import { seedDatabase } from "./seed";
 import { seedItineraryTemplates } from "./seed-templates";
 import { syncAdminFromEnv } from "./admin-sync";
 import { applyContentV2 } from "./content-v2";
-import { applyContentV3, CONTENT_VERSION } from "./content-v3";
+import { applyContentV3 } from "./content-v3";
+import { applyContentV4, CONTENT_V4 as CONTENT_VERSION } from "./content-v4";
 import { CALENDAR_INDEXES } from "./calendar-indexes";
 
 // Columns added after the first release: add them to existing databases once.
@@ -73,7 +74,7 @@ async function migrate() {
   for (const stmt of CALENDAR_INDEXES) { try { await client.execute(stmt); } catch (e) { console.error("Calendar index not created:", e instanceof Error ? e.message : e); } }
   const n = await client.execute("select count(*) as n from tours");
   if (Number(n.rows[0].n) === 0) await seedDatabase();
-  await seedItineraryTemplates(); await applyContentV2(); await applyContentV3();
+  await seedItineraryTemplates(); await applyContentV2(); await applyContentV3(); await applyContentV4();
   await client.execute({ sql: "insert into settings(key,value) values('boot.state',?) on conflict(key) do update set value=excluded.value", args: [BOOT_STATE] });
 }
 // customers.email used to be NOT NULL. SQLite can't drop NOT NULL in place, so the table is rebuilt once (standard SQLite
